@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ABL VERSION | Bible AI Explorer</title>
+    
+    <!-- Meta SEO -->
+    <meta name="description" content="Découvrez la Bible comme jamais auparavant avec l'intelligence artificielle. Études bibliques, personnages historiques et méditations quotidiennes.">
+    <meta name="keywords" content="Bible, Intelligence Artificielle, ABL Version, Étude Biblique, Christianisme, PWA">
+    
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ABL VERSION | L'Expérience Biblique Intelligente">
+    <meta property="og:description" content="Une application biblique futuriste avec IA, audio et journal personnel.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&h=630&q=80">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="ABL VERSION | Bible AI">
+    <meta property="twitter:description" content="Étudiez la parole avec la puissance de l'IA.">
+
+    <link rel="manifest" href="metadata.json">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --iphone-glass-light: rgba(255, 255, 255, 0.65);
+            --iphone-glass-dark: rgba(255, 255, 255, 0.05);
+            --titanium-border: rgba(255, 255, 255, 0.2);
+            --glass-blur: 20px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background: #f4f4f7;
+            overflow: hidden;
+            height: 100vh;
+            transition: background 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .dark body { background: #000000 !important; }
+        .bible-text { font-family: 'Crimson Pro', serif; }
+        .futuristic-font { font-family: 'Space Grotesk', sans-serif; }
+        
+        .dark * {
+            color: #ffffff !important;
+            border-color: var(--titanium-border) !important;
+        }
+        
+        .dark .opacity-30, .dark .text-slate-500, .dark .text-slate-400 {
+            color: rgba(255, 255, 255, 0.5) !important;
+        }
+
+        .glass-pure {
+            background: var(--iphone-glass-light);
+            backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+            -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+            border: 0.5px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark .glass-pure {
+            background: var(--iphone-glass-dark) !important;
+            backdrop-filter: blur(var(--glass-blur)) saturate(180%) brightness(1.1) !important;
+            -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%) brightness(1.1) !important;
+            border: 0.5px solid rgba(255, 255, 255, 0.15) !important;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+
+        .dark .nav-active-glow {
+            background: rgba(255, 255, 255, 1) !important;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+        }
+        .dark .nav-active-glow * { color: #000000 !important; }
+
+        @keyframes float-glow {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+            33% { transform: translate(50px, -80px) scale(1.3); opacity: 0.6; }
+            66% { transform: translate(-40px, 40px) scale(0.9); opacity: 0.3; }
+        }
+
+        .decor-blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+            animation: float-glow 20s infinite alternate ease-in-out;
+            mix-blend-mode: screen;
+        }
+
+        .dynamic-island {
+            background: #000000;
+            border: 0.5px solid rgba(255,255,255,0.25);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        ::-webkit-scrollbar { width: 0px; }
+        
+        .dark ::selection {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        /* Splash Screen Effect */
+        #splash {
+            position: fixed;
+            inset: 0;
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: splashOut 1s forwards 2s;
+        }
+        @keyframes splashOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.39.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="selection:bg-white/30">
+    <div id="splash">
+        <div class="text-center">
+            <h1 class="text-white futuristic-font font-black text-4xl tracking-[0.5em] mb-2">ABL</h1>
+            <p class="text-white/40 text-[10px] tracking-[0.3em] font-bold">L'EXPÉRIENCE DIVINE</p>
+        </div>
+    </div>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
